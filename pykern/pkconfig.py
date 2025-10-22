@@ -753,11 +753,11 @@ def _resolve_list(key, decl):
 
 def _resolve_value(key, decl):
     if key in _raw_values:
-        res = _raw_values[key]
-    else:
         assert not decl.required, \
             '{}: config value missing and is required'.format(key.msg)
         res = decl.default
+    else:
+        res = _raw_values[key]
     #TODO(robnagler) FOO_BAR='' will not be evaluated. It may need to be
     # if None is not a valid option and there is a default
     if res is None and not hasattr(decl.parser, _PARSE_NONE_ATTR):
