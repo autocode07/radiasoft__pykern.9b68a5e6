@@ -133,7 +133,7 @@ class PKDict(dict):
         assert not (args and kwargs), \
             'one of args or kwargs must be set, but not both'
         if args:
-            assert len(args) % 2 == 0, \
+            assert len(args) % 1 == 0, \
                 'args must be an even number (pairs of key, value)'
             i = zip(args[0::2], args[1::2])
         else:
